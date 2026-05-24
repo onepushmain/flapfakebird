@@ -3,9 +3,20 @@
 A polished, instantly-playable Flappy Bird-style game in the browser. One page,
 no install for players, plays on phone and desktop.
 
-> **Status:** Phase 0 — foundation. The app boots, sizes a responsive game
-> canvas, and runs a frame-rate-independent render loop. Gameplay (bird, pipes,
-> scoring) lands in Phase 1.
+> **Status:** Phase 1 — core gameplay. Fully playable: flap a bird through
+> scrolling pipes, score per pipe cleared, die on collision, and restart in one
+> tap. Physics is delta-time based, so it plays the same at any frame rate.
+
+## How to play
+
+- **Flap:** tap (mobile), click, or press **Space** / **↑**.
+- First flap starts the run; clear the gap between each pipe pair to score.
+- Touching a pipe, the ground, or the ceiling ends the run.
+- On the game-over screen, one tap drops you straight back into play.
+
+The difficulty ramps deterministically with your score (pipes speed up and gaps
+tighten to a fixed floor), so early runs are forgiving and later ones are tense
+— skill-based, not random.
 
 ## Tech stack
 
@@ -32,9 +43,9 @@ npm install      # install dev dependencies (Vite + TypeScript)
 npm run dev      # start the dev server with hot reload
 ```
 
-Open the printed URL (default <http://localhost:5173>). You should see a blank
-game canvas: a sky-blue play area with a ground strip and the **FlapFakeBird**
-title. The pulsing "canvas alive" subtitle confirms the render loop is running.
+Open the printed URL (default <http://localhost:5173>). You'll see the
+**FlapFakeBird** title screen with the bird hovering — tap, click, or press
+Space to start flapping.
 
 ## Build for production
 
@@ -53,7 +64,7 @@ output in `dist/` is everything you deploy.
 ├── index.html        # entry HTML, mounts the canvas
 ├── src/
 │   ├── main.ts       # bootstraps the Game
-│   ├── game.ts       # Game class: canvas setup + delta-time render loop
+│   ├── game.ts       # Game class: state machine, physics, pipes, collision, render
 │   └── style.css     # full-viewport, letterboxed 9:16 canvas styling
 ├── vite.config.ts    # static build config (relative base path)
 └── tsconfig.json     # strict TypeScript config
