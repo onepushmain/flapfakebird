@@ -5,10 +5,10 @@ no install for players, plays on phone and desktop.
 
 ### ▶ Play now: <https://onepushmain.github.io/flapfakebird/>
 
-> **Status:** Live. Phase 1 core gameplay shipped to a public URL (Phase 3).
-> Fully playable: flap a bird through scrolling pipes, score per pipe cleared,
-> die on collision, and restart in one tap. Physics is delta-time based, so it
-> plays the same at any frame rate.
+> **Status:** Live & polished (Phase 2). Flap a bird through scrolling pipes,
+> score per pipe cleared, die on collision, and restart in one tap — now with
+> synthesized sound, screen shake, an impact flash, a parallax sky, and a mute
+> toggle. Physics is delta-time based, so it plays the same at any frame rate.
 
 ## How to play
 
@@ -16,10 +16,23 @@ no install for players, plays on phone and desktop.
 - First flap starts the run; clear the gap between each pipe pair to score.
 - Touching a pipe, the ground, or the ceiling ends the run.
 - On the game-over screen, one tap drops you straight back into play.
+- **Mute:** tap the speaker icon (top-right) or press **M**. Your choice is
+  remembered across sessions.
 
 The difficulty ramps deterministically with your score (pipes speed up and gaps
 tighten to a fixed floor), so early runs are forgiving and later ones are tense
 — skill-based, not random.
+
+## Game feel
+
+- **Sound** is fully synthesized via the Web Audio API — a wing whoosh on flap,
+  a two-note ding on score, and a thud-plus-swoop on collision. No audio files,
+  so the static build stays tiny. Audio starts only on your first tap (browser
+  autoplay rules) and respects the persisted mute setting.
+- **Juice:** screen shake and a white flash on impact, a squash-and-stretch on
+  each flap, a score number that pops, and a velocity-driven bird tilt.
+- **Parallax sky:** drifting clouds and rolling hills scroll slower than the
+  pipes for depth — all drawn on the canvas, zero art assets.
 
 ## Tech stack
 
@@ -99,7 +112,8 @@ no `base` change is needed for the project-page sub-path.
 ├── index.html                    # entry HTML, mounts the canvas
 ├── src/
 │   ├── main.ts                   # bootstraps the Game
-│   ├── game.ts                   # Game class: state machine, physics, pipes, collision, render
+│   ├── game.ts                   # Game class: state machine, physics, pipes, collision, render, juice
+│   ├── audio.ts                  # synthesized Web Audio SFX + persisted mute
 │   └── style.css                 # full-viewport, letterboxed 9:16 canvas styling
 ├── .github/workflows/deploy.yml  # CI: build + publish dist/ to GitHub Pages on push to main
 ├── vite.config.ts                # static build config (relative base path)
