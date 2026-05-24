@@ -1,0 +1,16 @@
+{
+  "name": "flapfakebird",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A polished, instantly-playable Flappy Bird-style game in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #1a1a2e;
+  overflow: hidden;
+  /* Stop mobile double-tap zoom / scroll bounce so taps register as flaps. */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  /* Respect notches / rounded corners on mobile. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/*
+ * Fixed 9:16 portrait play area, letterboxed to fit any viewport.
+ * 360 / 640 = 0.5625, so width is capped at 56.25vh on tall screens and
+ * 100vw on wide ones; aspect-ratio derives the matching height.
+ */
+#game {
+  width: min(100vw, 56.25vh);
+  aspect-ratio: 360 / 640;
+  display: block;
+  background: #000;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  /* Crisp pixels even after CSS scaling. */
+  image-rendering: auto;
+}
