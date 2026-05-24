@@ -3,9 +3,12 @@
 A polished, instantly-playable Flappy Bird-style game in the browser. One page,
 no install for players, plays on phone and desktop.
 
-> **Status:** Phase 1 — core gameplay. Fully playable: flap a bird through
-> scrolling pipes, score per pipe cleared, die on collision, and restart in one
-> tap. Physics is delta-time based, so it plays the same at any frame rate.
+### ▶ Play now: <https://onepushmain.github.io/flapfakebird/>
+
+> **Status:** Live. Phase 1 core gameplay shipped to a public URL (Phase 3).
+> Fully playable: flap a bird through scrolling pipes, score per pipe cleared,
+> die on collision, and restart in one tap. Physics is delta-time based, so it
+> plays the same at any frame rate.
 
 ## How to play
 
@@ -37,7 +40,7 @@ an S3 bucket, or a bare file server) with zero runtime dependencies.
 ## Run locally (from a clean checkout)
 
 ```bash
-git clone <repo-url>
+git clone git@github.com:onepushmain/flapfakebird.git
 cd flapfakebird
 npm install      # install dev dependencies (Vite + TypeScript)
 npm run dev      # start the dev server with hot reload
@@ -57,17 +60,50 @@ npm run preview  # serve the built dist/ locally to verify
 `npm run build` runs `tsc --noEmit` (type check) followed by `vite build`. The
 output in `dist/` is everything you deploy.
 
+## Deploy
+
+The game is hosted on **GitHub Pages** at
+<https://onepushmain.github.io/flapfakebird/> — free, static, zero runtime
+dependencies.
+
+**Redeploy is automatic.** Every push to `main` triggers
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs
+`npm ci && npm run build` and publishes `dist/` to Pages. To ship a change:
+
+```bash
+git push origin main          # build + deploy runs automatically
+gh run watch                  # (optional) follow the deploy to completion
+```
+
+You can also trigger a redeploy by hand from the repo's **Actions → Deploy to
+GitHub Pages → Run workflow** button (the workflow declares `workflow_dispatch`).
+
+### First-time setup on a fresh fork/repo
+
+Pages must be enabled once before the first deploy can publish. The deploy job's
+`GITHUB_TOKEN` cannot create the Pages site itself, so enable it once with an
+account token that has `repo` scope:
+
+```bash
+gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow
+```
+
+Then push to `main` (or re-run the workflow). Subsequent deploys are fully
+automatic. Because `vite.config.ts` uses `base: './'` (relative asset paths),
+no `base` change is needed for the project-page sub-path.
+
 ## Project layout
 
 ```
 .
-├── index.html        # entry HTML, mounts the canvas
+├── index.html                    # entry HTML, mounts the canvas
 ├── src/
-│   ├── main.ts       # bootstraps the Game
-│   ├── game.ts       # Game class: state machine, physics, pipes, collision, render
-│   └── style.css     # full-viewport, letterboxed 9:16 canvas styling
-├── vite.config.ts    # static build config (relative base path)
-└── tsconfig.json     # strict TypeScript config
+│   ├── main.ts                   # bootstraps the Game
+│   ├── game.ts                   # Game class: state machine, physics, pipes, collision, render
+│   └── style.css                 # full-viewport, letterboxed 9:16 canvas styling
+├── .github/workflows/deploy.yml  # CI: build + publish dist/ to GitHub Pages on push to main
+├── vite.config.ts                # static build config (relative base path)
+└── tsconfig.json                 # strict TypeScript config
 ```
 
 ### Foundation notes
